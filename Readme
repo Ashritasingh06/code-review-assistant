@@ -1,0 +1,41 @@
+# Code Review Assistant
+
+A beginner-friendly Python project built using Streamlit that analyzes Python code and provides:
+- Code quality score
+- Errors, warnings, and style issues
+- Suggestions based on pylint analysis
+
+## Features
+- Paste Python code and review instantly
+- Displays code quality score out of 10
+- Categorizes issues into errors, warnings, and conventions
+- Shows raw pylint output
+
+## Tech Stack
+- Python
+- Streamlit
+- pylint
+
+## How to Run the Project
+
+1. Open Anaconda Prompt
+2. Go to project folder:
+
+3. Run the app:
+
+## Project Structure
+code_review_assistant/
+│
+├── app.py
+├── analyzer.py
+├── utils.py
+├── requirements.txt
+├── README.md
+
+## Future Improvements
+- Save review report as file
+- Compare code quality before and after
+- Add rule-based intelligent suggestions
+
+## Author
+Ashrita
