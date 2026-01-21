@@ -17,11 +17,11 @@ A beginner-friendly Python project built using Streamlit that analyzes Python co
 - pylint
 
 ## How to Run the Project
-
-1. Open Anaconda Prompt
-2. Go to project folder:
-
-3. Run the app:
+1. Clone the repository
+2. Install dependencies using:
+   pip install -r requirements.txt
+3. Run the Streamlit app:
+   streamlit run app.py
 
 ## Project Structure
 code_review_assistant/
@@ -39,3 +39,4 @@ code_review_assistant/
 
 ## Author
 Ashrita
+
