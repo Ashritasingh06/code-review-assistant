@@ -16,3 +16,8 @@ def analyze_code(code):
 
     os.remove(temp_path)
     return result.stdout
+
+# This function runs pylint on user-provided code
+# It creates a temporary file and analyzes it
+def analyze_code(code):
+    ...
