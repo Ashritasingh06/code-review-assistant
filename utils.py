@@ -16,3 +16,11 @@ def categorize_issues(output):
             conventions.append(line)
 
     return errors, warnings, conventions
+
+# Extracts pylint score from output
+def extract_score(output):
+    ...
+
+# Categorizes pylint messages into errors, warnings, conventions
+def categorize_issues(output):
+    ...
