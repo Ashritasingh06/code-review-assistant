@@ -1,19 +1,13 @@
 import re
 
 def extract_score(output):
-    """
-    Extracts pylint score from output text.
-    """
-    match = re.search(r'Your code has been rated at ([\d\.]+)/10', output)
+    match = re.search(r'(\d+(\.\d+)?)/10', output)
     if match:
         return float(match.group(1))
     return 0.0
 
 
 def categorize_issues(output):
-    """
-    Categorizes pylint messages into errors, warnings, and conventions.
-    """
     errors = []
     warnings = []
     conventions = []
@@ -27,3 +21,5 @@ def categorize_issues(output):
             conventions.append(line)
 
     return errors, warnings, conventions
+
+
