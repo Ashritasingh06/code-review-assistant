@@ -3,21 +3,16 @@ import tempfile
 import os
 
 def analyze_code(code):
-    with tempfile.NamedTemporaryFile(delete=False, suffix='.py') as temp:
-        temp.write(code.encode('utf-8'))
-        temp_path = temp.name
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".py") as f:
+        f.write(code.encode())
+        temp_file = f.name
 
-    result = subprocess.run(
-        ['pylint', temp_path],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True
-    )
-
-    os.remove(temp_path)
-    return result.stdout
-
-# This function runs pylint on user-provided code
-# It creates a temporary file and analyzes it
-def analyze_code(code):
-    ...
+    try:
+        result = subprocess.run(
+            ["pylint", temp_file],
+            capture_output=True,
+            text=True
+        )
+        return result.stdout
+    finally:
+        os.remove(temp_file)
