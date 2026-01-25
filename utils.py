@@ -1,26 +1,29 @@
+import re
+
 def extract_score(output):
-    for line in output.splitlines():
-        if 'rated at' in line:
-            return line.split('rated at')[1].split('/')[0].strip()
-    return 'N/A'
+    """
+    Extracts pylint score from output text.
+    """
+    match = re.search(r'Your code has been rated at ([\d\.]+)/10', output)
+    if match:
+        return float(match.group(1))
+    return 0.0
+
 
 def categorize_issues(output):
-    errors, warnings, conventions = [], [], []
+    """
+    Categorizes pylint messages into errors, warnings, and conventions.
+    """
+    errors = []
+    warnings = []
+    conventions = []
 
     for line in output.splitlines():
-        if ': E' in line:
+        if ": error" in line.lower():
             errors.append(line)
-        elif ': W' in line:
+        elif ": warning" in line.lower():
             warnings.append(line)
-        elif ': C' in line:
+        elif ": convention" in line.lower():
             conventions.append(line)
 
     return errors, warnings, conventions
-
-# Extracts pylint score from output
-def extract_score(output):
-    ...
-
-# Categorizes pylint messages into errors, warnings, conventions
-def categorize_issues(output):
-    ...
